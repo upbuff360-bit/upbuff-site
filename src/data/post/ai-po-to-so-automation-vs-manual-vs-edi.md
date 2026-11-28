@@ -92,7 +92,7 @@ Yes, when it validates against live SAP master data and keeps a human in the loo
 Manual entry has no software cost but the highest ongoing labour cost, which grows with volume. EDI has high setup cost per partner but low marginal cost at scale. AI PO-to-SO automation has low setup cost and scales without adding staff, making it the lowest total cost for varied, growing order volumes.
 
 **What are the best PO automation add-ons for SAP Business One?**
-Look for an add-on that reads unstructured POs (email and PDF), validates against SAP B1 master data in real time, supports automated supplier and customer follow-ups, keeps a human in the loop for exceptions, and integrates via the Service Layer with no core modification. [UpBuff's Intelligent PO-to-SO automation](/products/intelligent-po-to-so-invoice-automation) is built to exactly these criteria.
+Look for an add-on that reads unstructured POs (email and PDF), validates against SAP B1 master data in real time, supports automated supplier and customer follow-ups, keeps a human in the loop for exceptions, and integrates via the Service Layer with no core modification. [UpBuff's Intelligent PO-to-SO automation](/products/intelligent-po-to-so-invoice-automation) is built to exactly these criteria. It is part of UpBuff's [AI-powered ERP automation](/) platform, which connects through official APIs and never modifies the SAP core.
 
 **Is there a PO matching platform that integrates with SAP?**
 Yes — AI PO-to-SO platforms match incoming purchase orders against SAP customer, item, pricing, and stock data automatically, flagging mismatches before a Sales Order is posted. Integration happens through official SAP APIs (Service Layer, DI API, or OData for S/4HANA).

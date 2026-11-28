@@ -48,7 +48,7 @@ Done correctly, AI PO-to-SO automation is inherently Clean Core compliant becaus
 - **BAPIs and RFCs** for standard, supported business operations such as Sales Order creation.
 - **No direct database writes and no core code modification** — the ERP remains the authoritative system of record.
 
-This is the same API-first, Clean Core-compliant approach behind [UpBuff's ERP integrations](/integrations/sap-business-one), applied to the S/4HANA digital core.
+This is the same API-first, Clean Core-compliant approach behind [UpBuff's ERP integrations](/integrations/sap-business-one) and its wider [ERP automation platform](/), applied to the S/4HANA digital core.
 
 ## How AI PO-to-SO automation works on S/4HANA
 

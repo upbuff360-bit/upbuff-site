@@ -119,4 +119,4 @@ Because it does not require ERP core changes, AI-driven PO-to-SO automation can 
 
 ## Ready to automate order entry in SAP B1?
 
-If customer POs are piling up in an inbox, automating sales order creation is the fastest way to reclaim your team's time and cut errors. See how UpBuff's [Intelligent PO-to-SO & Invoice Automation](/products/intelligent-po-to-so-invoice-automation) turns email and PDF purchase orders into posted SAP Sales Orders — with full human control and audit transparency.
+If customer POs are piling up in an inbox, automating sales order creation is the fastest way to reclaim your team's time and cut errors. See how UpBuff's [Intelligent PO-to-SO & Invoice Automation](/products/intelligent-po-to-so-invoice-automation) turns email and PDF purchase orders into posted SAP Sales Orders — with full human control and audit transparency. It is one part of UpBuff's wider [ERP automation](/) platform, which extends SAP Business One into sales, service and warehouse work without touching the ERP core.
