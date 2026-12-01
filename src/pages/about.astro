@@ -1,6 +1,5 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import Header from '~/components/widgets/Header.astro';
 import LogoBar from '~/components/widgets/LogoBar.astro';
 import Stats from '~/components/widgets/Stats.astro';
 import PhotoMarquee from '~/components/common/PhotoMarquee.astro';
@@ -8,8 +7,7 @@ import CtaBanner from '~/components/widgets/CtaBanner.astro';
 import FaqAccordion from '~/components/widgets/FaqAccordion.astro';
 import Quote from '~/components/common/Quote.astro';
 import QuoteGrid from '~/components/common/QuoteGrid.astro';
-
-import { headerData } from '~/navigation';
+import AboutPhotoAtom from '~/components/common/AboutPhotoAtom.astro';
 
 const metadata = {
   title: 'About UpBuff | Clean Core ERP Execution & Generative AI Platform',
@@ -125,15 +123,9 @@ const metadata = {
           trusted by operations teams across five industries — all without ever modifying an ERP core.
         </p>
 
-        <!-- Team hero image -->
-        <div class="rounded-2xl">
-          <img
-            src="/uploads/the-upbuff-team.png"
-            alt="UpBuff team"
-            class="w-full h-auto object-cover"
-            loading="eager"
-          />
-        </div>
+        <!-- Team photos: shown one by one, gather into an atom, then form the UpBuff logo.
+             The earlier version is kept in AboutPhotoBubbles.astro. -->
+        <AboutPhotoAtom />
       </div>
     </div>
   </section>

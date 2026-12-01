@@ -1,0 +1,203 @@
+---
+// About page banner, atom version. The earlier version is kept in AboutPhotoBubbles.astro.
+// Each crop keeps its position in the original 3834 × 2171 collage.
+const width = 3834;
+const height = 2171;
+const center = { x: 1799, y: 950 };
+const circles = [
+  [1, 1547, 3, 334, 330, 'UpBuff team members at an event'],
+  [2, 2214, 60, 619, 619, 'UpBuff founders at the exhibition stand'],
+  [3, 671, 231, 619, 619, 'The UpBuff team celebrating together'],
+  [4, 273, 342, 199, 199, 'UpBuff team member at an event'],
+  [5, 1290, 441, 1018, 1018, 'UpBuff logo'],
+  [6, 2934, 572, 334, 334, 'UpBuff colleague at work'],
+  [7, 305, 851, 334, 334, 'Two UpBuff colleagues at an event'],
+  [8, 2397, 1034, 619, 619, 'UpBuff team at the exhibition stand'],
+  [9, 3269, 1034, 199, 199, 'UpBuff team at a startup event'],
+  [10, 728, 1179, 619, 619, 'UpBuff team in the office'],
+  [11, 305, 1467, 199, 199, 'UpBuff colleagues at a partner event'],
+  [12, 1632, 1566, 334, 334, 'UpBuff team at GITEX'],
+  [13, 3047, 1566, 334, 334, 'UpBuff at GITEX Global'],
+  [14, 0, 1799, 304, 304, 'UpBuff and partners together'],
+  [15, 2214, 1799, 199, 199, 'UpBuff colleagues at a partner event'],
+  [16, 3530, 1799, 304, 304, 'UpBuff colleague at GITEX Dubai'],
+  [17, 2562, 1836, 334, 334, 'UpBuff team at GITEX Dubai'],
+  [18, 1247, 1904, 199, 199, 'UpBuff colleagues at an event'],
+] as const;
+
+const photos = circles.filter(([file]) => file !== 5);
+const logo = circles[4];
+const position = ([, x, y, w, h]: (typeof circles)[number]) =>
+  `left:${(x / width) * 100}%;top:${(y / height) * 100}%;width:${(w / width) * 100}%;height:${(h / height) * 100}%`;
+
+// Small sparkle stars scattered around the centre: [x, y, diameter, twinkle delay in seconds].
+const sparks = [
+  [820, 420, 34, 0],
+  [1180, 180, 22, 1.1],
+  [2380, 250, 30, 0.4],
+  [2820, 520, 20, 1.7],
+  [2960, 1020, 36, 0.8],
+  [2700, 1480, 24, 0.2],
+  [2150, 1720, 30, 1.4],
+  [1420, 1760, 22, 0.6],
+  [900, 1500, 32, 1.9],
+  [620, 980, 22, 1.0],
+  [1500, 560, 16, 0.3],
+  [2140, 1340, 16, 1.5],
+];
+---
+
+<div
+  class="about-photo-atom not-prose"
+  role="group"
+  aria-label="The UpBuff team and events coming together to form the UpBuff logo"
+  data-center-x={center.x}
+  data-center-y={center.y}
+>
+  <canvas class="atom-tails" aria-hidden="true"></canvas>
+
+  <div class="atom-sparks" aria-hidden="true">
+    {
+      sparks.map(([x, y, size, delay]) => (
+        <span
+          style={`left:${(x / width) * 100}%;top:${(y / height) * 100}%;width:${((size * 1.8) / width) * 100}%;animation-delay:${delay}s`}
+        />
+      ))
+    }
+  </div>
+
+  {
+    photos.map((photo) => {
+      const [file, x, y, w, h, alt] = photo;
+      return (
+        <div class="atom-photo" data-x={x + w / 2} data-y={y + h / 2} data-size={w} style={position(photo)}>
+          <img
+            class="atom-image"
+            src={`/images/about-bubbles/circle-${String(file).padStart(2, '0')}.webp`}
+            alt={alt}
+            width={w}
+            height={h}
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      );
+    })
+  }
+
+  <div class="atom-logo" style={position(logo)}>
+    <img
+      class="atom-image"
+      src="/images/about-bubbles/circle-05.webp"
+      alt="UpBuff logo"
+      width={logo[3]}
+      height={logo[4]}
+      loading="eager"
+      decoding="async"
+    />
+  </div>
+</div>
+
+<script>
+  import '~/scripts/about-photo-atom';
+</script>
+
+<style>
+  .about-photo-atom {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3834 / 2171;
+    isolation: isolate;
+  }
+  .atom-sparks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .atom-tails {
+    position: absolute;
+    z-index: 0;
+    left: 0;
+    top: -15%;
+    width: 100%;
+    height: 130%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  .atom-sparks {
+    opacity: 0;
+  }
+  .atom-sparks span {
+    position: absolute;
+    aspect-ratio: 1;
+    background: #cfeee6;
+    clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+    animation: atom-twinkle 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .atom-photo,
+  .atom-logo {
+    position: absolute;
+    display: block;
+    max-width: none;
+    transform-origin: center;
+    will-change: transform, opacity;
+  }
+  .atom-photo {
+    z-index: 3;
+  }
+  .atom-logo {
+    z-index: 2;
+  }
+  .is-animating .atom-photo,
+  .is-animating .atom-logo {
+    opacity: 0;
+  }
+  .atom-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border-radius: 50%;
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .atom-photo:hover {
+    z-index: 5 !important;
+  }
+  .atom-photo:hover .atom-image {
+    transform: scale(1.18);
+    box-shadow:
+      0 0 0 3px rgba(65, 207, 126, 0.95),
+      0 0 34px rgba(65, 207, 126, 0.6);
+  }
+  @keyframes atom-twinkle {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scale(0.7);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+  }
+  @media (max-width: 640px) {
+    .about-photo-atom {
+      left: 50%;
+      width: 680px;
+      max-width: none;
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .atom-image {
+      transition: none;
+    }
+    .atom-sparks span {
+      animation: none;
+    }
+  }
+</style>

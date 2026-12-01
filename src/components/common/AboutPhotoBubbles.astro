@@ -1,0 +1,172 @@
+---
+// Each crop keeps its position in the original 3834 × 2171 collage.
+const width = 3834;
+const height = 2171;
+const center = { x: 1799, y: 950 };
+const circles = [
+  [1, 1547, 3, 334, 330, 'UpBuff team members at an event'],
+  [2, 2214, 60, 619, 619, 'UpBuff founders at the exhibition stand'],
+  [3, 671, 231, 619, 619, 'The UpBuff team celebrating together'],
+  [4, 273, 342, 199, 199, 'UpBuff team member at an event'],
+  [5, 1290, 441, 1018, 1018, 'UpBuff logo'],
+  [6, 2934, 572, 334, 334, 'UpBuff colleague at work'],
+  [7, 305, 851, 334, 334, 'Two UpBuff colleagues at an event'],
+  [8, 2397, 1034, 619, 619, 'UpBuff team at the exhibition stand'],
+  [9, 3269, 1034, 199, 199, 'UpBuff team at a startup event'],
+  [10, 728, 1179, 619, 619, 'UpBuff team in the office'],
+  [11, 305, 1467, 199, 199, 'UpBuff colleagues at a partner event'],
+  [12, 1632, 1566, 334, 334, 'UpBuff team at GITEX'],
+  [13, 3047, 1566, 334, 334, 'UpBuff at GITEX Global'],
+  [14, 0, 1799, 304, 304, 'UpBuff and partners together'],
+  [15, 2214, 1799, 199, 199, 'UpBuff colleagues at a partner event'],
+  [16, 3530, 1799, 304, 304, 'UpBuff colleague at GITEX Dubai'],
+  [17, 2562, 1836, 334, 334, 'UpBuff team at GITEX Dubai'],
+  [18, 1247, 1904, 199, 199, 'UpBuff colleagues at an event'],
+] as const;
+
+const points = [
+  ...Array.from({ length: 6 }, (_, index) => {
+    const angle = ((-90 + index * 60) * Math.PI) / 180;
+    return { x: Math.round(center.x + Math.cos(angle) * 600), y: Math.round(center.y + Math.sin(angle) * 600) };
+  }),
+  ...Array.from({ length: 11 }, (_, index) => {
+    const angle = ((-74 + (index * 360) / 11) * Math.PI) / 180;
+    return { x: Math.round(center.x + Math.cos(angle) * 840), y: Math.round(center.y + Math.sin(angle) * 840) };
+  }),
+];
+const photos = circles.filter(([file]) => file !== 5);
+const logo = circles[4];
+const inner = points.slice(0, 6);
+const outer = points.slice(6);
+const nearest = (point: { x: number; y: number }) =>
+  inner.reduce((best, next) =>
+    Math.hypot(point.x - next.x, point.y - next.y) < Math.hypot(point.x - best.x, point.y - best.y) ? next : best
+  );
+const position = ([, x, y, w, h]: (typeof circles)[number]) =>
+  `left:${(x / width) * 100}%;top:${(y / height) * 100}%;width:${(w / width) * 100}%;height:${(h / height) * 100}%`;
+---
+
+<div
+  class="about-photo-bubbles not-prose"
+  role="group"
+  aria-label="The UpBuff team and events forming the UpBuff logo"
+  data-center-x={center.x}
+  data-center-y={center.y}
+>
+  <svg class="molecule-bonds" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
+    {
+      inner.map((point, index) => (
+        <>
+          <line x1={center.x} y1={center.y} x2={point.x} y2={point.y} />
+          <line
+            x1={point.x}
+            y1={point.y}
+            x2={inner[(index + 1) % inner.length].x}
+            y2={inner[(index + 1) % inner.length].y}
+          />
+        </>
+      ))
+    }
+    {outer.map((point) => <line x1={point.x} y1={point.y} x2={nearest(point).x} y2={nearest(point).y} />)}
+  </svg>
+
+  {
+    photos.map((photo, index) => {
+      const [file, x, y, w, h, alt] = photo;
+      return (
+        <div
+          class="photo-bubble"
+          data-x={x + w / 2}
+          data-y={y + h / 2}
+          data-target-x={points[index].x}
+          data-target-y={points[index].y}
+          style={position(photo)}
+        >
+          <img
+            class="bubble-image"
+            src={`/images/about-bubbles/circle-${String(file).padStart(2, '0')}.webp`}
+            alt={alt}
+            width={w}
+            height={h}
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      );
+    })
+  }
+
+  <div class="photo-bubble logo-bubble" style={position(logo)}>
+    <img
+      class="bubble-image"
+      src="/images/about-bubbles/circle-05.webp"
+      alt="UpBuff logo"
+      width={logo[3]}
+      height={logo[4]}
+      loading="eager"
+      decoding="async"
+    />
+  </div>
+</div>
+
+<script>
+  import '~/scripts/about-photo-bubbles';
+</script>
+
+<style>
+  .about-photo-bubbles {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3834 / 2171;
+    isolation: isolate;
+  }
+  .molecule-bonds {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: rgba(65, 207, 126, 0.65);
+    stroke-width: 8;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .photo-bubble {
+    position: absolute;
+    display: block;
+    max-width: none;
+    transform-origin: center;
+  }
+  .is-animating .photo-bubble {
+    opacity: 0;
+  }
+  .bubble-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    transition: transform 300ms ease;
+  }
+  .photo-bubble:not(.logo-bubble):hover {
+    z-index: 2;
+  }
+  .photo-bubble:not(.logo-bubble):hover .bubble-image {
+    transform: scale(1.18);
+  }
+  .logo-bubble {
+    z-index: 1;
+  }
+  @media (max-width: 640px) {
+    .about-photo-bubbles {
+      left: 50%;
+      width: 680px;
+      max-width: none;
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bubble-image {
+      transition: none;
+    }
+  }
+</style>
