@@ -1,0 +1,526 @@
+---
+/**
+ * Order Processing Automation for SAP — solution landing page.
+ *
+ * FOCUS KEYWORD: "order processing automation" (350/mo global, KD 0–1).
+ * Secondary: automated order processing (300) · order entry automation (250).
+ * "SAP sales order automation" belongs to the PO-to-SO product page
+ * (/products/intelligent-po-to-so-invoice-automation) — this page links to it
+ * with that anchor instead of competing for it.
+ * NOT targeted: "purchase order automation" — Google treats it as the
+ * procurement / buy side (raising POs to suppliers), the opposite of PO-to-SO.
+ *
+ * Every product claim below is taken from the existing PO-to-SO product page
+ * or the order-automation blog posts. Don't add capabilities here that the
+ * product page doesn't already state.
+ */
+import Layout from '~/layouts/PageLayout.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import HeroOrbital from '~/components/widgets/HeroOrbital.astro';
+import LogoBar from '~/components/widgets/LogoBar.astro';
+import ProblemSplit from '~/components/widgets/ProblemSplit.astro';
+import FeaturesGrid from '~/components/widgets/FeaturesGrid.astro';
+import FaqAccordion from '~/components/widgets/FaqAccordion.astro';
+import CtaBanner from '~/components/widgets/CtaBanner.astro';
+import TestimonialsGrid from '~/components/widgets/TestimonialsGrid.astro';
+import PostCard from '~/components/blog/PostCard.astro';
+import { Icon } from 'astro-icon/components';
+import { findPostsByIds } from '~/utils/blog';
+import { findImage } from '~/utils/images';
+
+const pageUrl = 'https://www.upbuff.com/order-processing-automation';
+const metaTitle = 'Order Processing Automation for SAP: Email & PDF POs';
+const metaDescription =
+  'Order processing automation for SAP Business One and S/4HANA. AI reads customer POs from email and PDF, validates them and posts sales orders. Book a demo.';
+
+const metadata = {
+  title: metaTitle,
+  description: metaDescription,
+  canonical: pageUrl,
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: 'website',
+    url: pageUrl,
+    title: metaTitle,
+    description: metaDescription,
+    images: [
+      {
+        url: '/images/order-processing-automation-og.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Order processing automation for SAP: email and PDF purchase orders to SAP sales orders',
+      },
+    ],
+  },
+};
+
+const clusterPostIds = [
+  'how-to-automate-sales-order-creation-sap-business-one',
+  'ai-po-to-so-automation-vs-manual-vs-edi',
+  'touchless-order-processing-sap-distributors',
+  'po-to-so-automation-sap-s4hana',
+];
+const clusterPosts = await findPostsByIds(clusterPostIds);
+const clusterWithImages = await Promise.all(
+  clusterPosts.map(async (post) => ({ post, image: await findImage(post.image) }))
+);
+
+const steps = [
+  {
+    icon: 'tabler:mail-down',
+    title: 'Capture every customer PO',
+    description:
+      'First, UpBuff watches your order inbox and customer portals. It picks up each purchase order as soon as it arrives, whether it is typed in the email, attached as a PDF or sent as a scan.',
+  },
+  {
+    icon: 'tabler:scan',
+    title: 'Read it, without templates',
+    description:
+      'Next, AI document understanding reads the customer, item codes, quantities and prices from any layout. As a result, there are no templates to build for each customer.',
+  },
+  {
+    icon: 'tabler:list-check',
+    title: 'Validate against SAP',
+    description:
+      'Then UpBuff checks each line against your SAP master data, pricing and tax in real time. At the same time, your team reviews it side by side with the original PO, and every field highlights where it came from.',
+  },
+  {
+    icon: 'tabler:send',
+    title: 'Approve and post',
+    description:
+      'Finally, clean orders post to SAP as sales orders in one click, while exceptions go to the right person. UpBuff logs every action, and then the confirmed order can go straight back to the customer.',
+  },
+];
+
+const comparison = [
+  { row: 'Reads email & PDF POs', manual: 'Yes, by hand', edi: 'No — structured data only', ai: 'Yes, any layout' },
+  { row: 'Speed per order', manual: 'Minutes to hours', edi: 'Seconds', ai: 'Minutes, mostly hands-free' },
+  { row: 'Errors', manual: 'Typos, wrong codes, wrong prices', edi: 'Low', ai: 'Caught by validation before posting' },
+  { row: 'Customer effort', manual: 'None', edi: 'Must set up EDI with you', ai: 'None — they keep ordering as today' },
+  { row: 'Best for', manual: 'Very low volumes', edi: 'A few large, structured partners', ai: 'Everyone else — the email and PDF long tail' },
+];
+
+const faqs = [
+  {
+    question: 'What is order processing automation?',
+    answer:
+      'Order processing automation is software that turns incoming customer orders into sales orders in your ERP without anyone typing them in. For most businesses that means reading purchase orders that arrive by email or PDF, checking them against master data and pricing, and posting them as sales orders — with people only handling the exceptions.',
+  },
+  {
+    question: 'How does order processing automation work in SAP?',
+    answer:
+      'UpBuff captures customer purchase orders from your inbox and portals, reads them with AI document understanding, and validates every line against SAP master data, pricing and tax. Your team approves the order side by side with the original PO, and it posts to SAP Business One or SAP S/4HANA as a sales order. Exceptions are routed to a person, and every step is logged.',
+  },
+  {
+    question: 'What is the difference between order entry automation and order processing automation?',
+    answer:
+      'Order entry automation removes the typing: getting the order data from a PO into the ERP. Order processing automation covers the wider flow: validation, approvals, posting the sales order and confirming it to the customer. UpBuff automates both, from the moment the PO arrives to the posted, audited sales order. That full flow is order processing automation.',
+  },
+  {
+    question: 'Which SAP systems does it work with?',
+    answer:
+      'SAP Business One and SAP S/4HANA. UpBuff connects through official interfaces — the SAP Business One Service Layer, and OData and RFC/BAPI for S/4HANA — so SAP stays the system of record and the ERP core is never modified.',
+  },
+  {
+    question: 'Do our customers have to change how they send orders?',
+    answer:
+      'No. Customers keep sending purchase orders the way they do today — in the email body, as a PDF attachment or as a scanned document. The AI then reads each layout without fixed templates.',
+  },
+  {
+    question: 'Is this the same as purchase order automation?',
+    answer:
+      'Not quite. Purchase order automation usually means the buying side: creating and approving POs that you send to suppliers. Order processing automation is the selling side: turning the POs your customers send you into sales orders. UpBuff does the selling side, often called PO-to-SO automation.',
+  },
+  {
+    question: 'Do we still need EDI?',
+    answer:
+      'Keep EDI for large partners who already send structured EDI data. AI order processing automation covers everyone else — the email and PDF orders EDI cannot read. In fact, most businesses run both.',
+  },
+  {
+    question: 'Will the AI post orders without anyone checking?',
+    answer:
+      'Only when you decide it should. Most teams start with a person approving every order, then let clean orders post automatically once they trust the results. Anything with a mismatch — an unknown item, a price variance, a customer that does not match — always stops for review.',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <Fragment slot="head">
+    <meta name="author" content="UpBuff Technologies" />
+    <meta property="og:site_name" content="UpBuff Technologies" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "UpBuff Order Processing Automation for SAP",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": pageUrl,
+      "description": "AI order processing automation for SAP Business One and SAP S/4HANA: captures customer purchase orders from email and PDF, validates them against SAP master data, pricing and tax, and posts sales orders with human review of exceptions.",
+      "publisher": { "@type": "Organization", "name": "UpBuff Technologies", "url": "https://www.upbuff.com" },
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqs.map((f) => ({
+        "@type": "Question",
+        "name": f.question,
+        "acceptedAnswer": { "@type": "Answer", "text": f.answer },
+      })),
+    })} />
+  </Fragment>
+
+  <Fragment slot="announcement" />
+
+  <!-- ══════════ 1. HERO ══════════ -->
+  <HeroOrbital
+    tagline="Order Processing Automation · SAP Business One &amp; S/4HANA"
+    title="Order processing automation for SAP"
+    subtitle="Order processing automation that turns customer purchase orders into SAP sales orders. UpBuff reads POs from email and PDF, validates every line against SAP, and posts the order — your team only handles the exceptions."
+    actions={[
+      { text: 'Book a Demo', href: '/request-demo', variant: 'primary' },
+      { text: 'Explore SAP Sales Order Automation', href: '/products/intelligent-po-to-so-invoice-automation', variant: 'secondary' },
+    ]}
+  >
+    <Fragment slot="visual">
+      <img
+        src="/images/order-processing-automation-hero.webp"
+        alt="Order processing automation for SAP: a customer purchase order converted into a validated SAP sales order"
+        width="1101"
+        height="1154"
+        class="w-full max-w-[550px] h-auto mx-auto"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </Fragment>
+  </HeroOrbital>
+
+  <!-- ══════════ 2. TRUST STRIP ══════════ -->
+  <LogoBar
+    label="Trusted by manufacturers and distributors who automate their order processing"
+    logos={[
+      { src: '/uploads/ideaForge-logo.svg', alt: 'ideaForge logo' },
+      { src: '/uploads/jnk-chemdist-logo.svg', alt: 'JNK Chemdist logo' },
+      { src: '/uploads/molygraph-logo.svg', alt: 'Molygraph logo' },
+      { src: '/uploads/ncc-streetscape-logo.svg', alt: 'NCC Streetscape logo' },
+      { src: '/uploads/roofsol-logo.svg', alt: 'Roofsol logo' },
+      { src: '/uploads/the-wine-source-logo.svg', alt: 'The Wine Source logo' },
+    ]}
+  />
+
+  <!-- ══════════ 3. DEFINITION (quotable answer + key numbers) ══════════ -->
+  <WidgetWrapper id="what-is-order-processing-automation" containerClass="max-w-5xl">
+    <div class="grid lg:grid-cols-[1.3fr_1fr] gap-10 items-center">
+      <div>
+        <p class="so-pill"><span class="w-2 h-2 rounded-full bg-primary"></span>What it is</p>
+        <h2 class="text-3xl md:text-4xl font-bold leading-tight tracking-tight font-heading text-heading dark:text-gray-100 mb-5">
+          What is order processing automation?
+        </h2>
+        <p class="text-lg text-muted leading-relaxed">
+          <strong class="text-heading dark:text-gray-100">Order processing automation</strong> turns the purchase orders your customers send you into sales orders in your ERP, without manual data entry. Software reads each PO, checks it against your master data, pricing and stock, and posts the sales order. People only step in when something doesn’t match.
+        </p>
+        <p class="text-muted leading-relaxed mt-4">
+          For SAP teams, it replaces the order desk’s daily copy-and-paste from inbox to SAP. In other words, people also call it automated order processing, order entry automation or PO-to-SO automation.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+        <div class="so-stat"><b>70%</b><span>less manual ERP data entry with UpBuff AI automation</span></div>
+        <div class="so-stat"><b>Hours → minutes</b><span>from PO received to sales order posted</span></div>
+        <div class="so-stat"><b>100%</b><span>of actions, approvals and postings logged for audit</span></div>
+      </div>
+    </div>
+  </WidgetWrapper>
+
+  <!-- ══════════ 4. THE PROBLEM ══════════ -->
+  <ProblemSplit
+    tagline="The Problem"
+    title="Manual order entry doesn’t scale"
+    subtitle="Every customer sends orders their own way. So, without order processing automation, someone on your team re-types each one into SAP, line by line. As order volume grows, so do the delays, the errors and the headcount."
+    items={[
+      {
+        title: 'Hours lost to re-typing',
+        description: 'Someone reads, copies and keys each PO into SAP by hand. Meanwhile, order confirmation waits for whoever has time to do it.',
+      },
+      {
+        title: 'Errors found too late',
+        description: 'A wrong item code, an old price or a duplicate order slips through. Then you find out at dispatch or on the invoice.',
+      },
+      {
+        title: 'EDI only covers a few customers',
+        description: 'Large partners may send EDI. However, everyone else sends email, PDFs and scans that EDI can’t read.',
+      },
+      {
+        title: 'More orders means more people',
+        description: 'Growth adds work to the order desk instead of to the bottom line. As a result, skilled staff stay stuck on data entry.',
+      },
+    ]}
+  />
+
+  <!-- ══════════ 5. HOW IT WORKS ══════════ -->
+  <WidgetWrapper id="how-it-works" containerClass="max-w-6xl">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <p class="so-pill"><span class="w-2 h-2 rounded-full bg-primary"></span>How It Works</p>
+      <h2 class="text-4xl md:text-5xl font-bold leading-tight tracking-tight font-heading text-heading dark:text-gray-100 mb-4">
+        How order processing automation works in SAP
+      </h2>
+      <p class="text-lg text-muted">
+        Four steps from customer PO to SAP sales order. In short, automated order processing that keeps your team in control: the AI does the reading and checking, while people make the decisions.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {steps.map((s, i) => (
+        <div class="relative rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 p-6">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+              <Icon name={s.icon} class="w-6 h-6" />
+            </div>
+            <span class="text-sm font-bold text-gray-300 dark:text-gray-600">0{i + 1}</span>
+          </div>
+          <h3 class="text-lg font-bold text-heading dark:text-gray-100 mb-2">{s.title}</h3>
+          <p class="text-sm text-muted leading-relaxed">{s.description}</p>
+        </div>
+      ))}
+    </div>
+
+    <p class="text-center text-sm text-muted mt-8">
+      Start with a person approving every order, then let clean orders post automatically as confidence grows.
+    </p>
+  </WidgetWrapper>
+
+  <!-- ══════════ 6. WHAT GETS AUTOMATED ══════════ -->
+  <FeaturesGrid
+    id="features"
+    tagline="What Gets Automated"
+    title="Order entry automation, plus everything around it"
+    subtitle="Order processing automation is more than data capture. UpBuff also automates the checks and approvals that make an order safe to post."
+    items={[
+      {
+        icon: 'tabler:files',
+        title: 'Any PO format',
+        description: 'Email body, PDF attachment or scanned document. So every customer keeps ordering the way they do today.',
+      },
+      {
+        icon: 'tabler:template-off',
+        title: 'No templates to maintain',
+        description: 'AI document understanding reads new layouts, so nobody has to set up a template per customer.',
+      },
+      {
+        icon: 'tabler:database-search',
+        title: 'Master data validation',
+        description: 'UpBuff checks customer codes, item codes, prices and tax against SAP in real time, before anything posts.',
+      },
+      {
+        icon: 'tabler:layout-columns',
+        title: 'Side-by-side review',
+        description: 'The draft sales order sits next to the original PO. When you hover over a field, the source text lights up on the document.',
+      },
+      {
+        icon: 'tabler:alert-triangle',
+        title: 'Exceptions to the right person',
+        description: 'UpBuff flags unknown items, price variances and duplicates and routes them for approval. It also suggests how to fix them fast.',
+      },
+      {
+        icon: 'tabler:shield-check',
+        title: 'Full audit trail',
+        description: 'UpBuff logs every extraction, change, approval and posting, so you can trace any order back to the original PO.',
+      },
+    ]}
+  />
+
+  <!-- ══════════ 7. MANUAL vs EDI vs AI ══════════ -->
+  <WidgetWrapper id="manual-vs-edi-vs-ai" containerClass="max-w-5xl">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <p class="so-pill"><span class="w-2 h-2 rounded-full bg-primary"></span>Compare</p>
+      <h2 class="text-4xl md:text-5xl font-bold leading-tight tracking-tight font-heading text-heading dark:text-gray-100 mb-4">
+        Manual entry, EDI or AI?
+      </h2>
+      <p class="text-lg text-muted">
+        Three ways to get customer orders into SAP. In practice, most businesses use EDI for a few big partners and order processing automation for everyone else. <a href="/blog/ai-po-to-so-automation-vs-manual-vs-edi" class="underline hover:text-primary">Read the full comparison</a>.
+      </p>
+    </div>
+
+    <!-- Mobile: stacked cards -->
+    <div class="md:hidden space-y-3">
+      {comparison.map((r) => (
+        <div class="rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
+          <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">{r.row}</p>
+          <p class="text-sm text-muted mb-1.5"><span class="font-semibold text-gray-600 dark:text-gray-300">Manual:</span> {r.manual}</p>
+          <p class="text-sm text-muted mb-2"><span class="font-semibold text-gray-600 dark:text-gray-300">EDI:</span> {r.edi}</p>
+          <p class="text-sm text-heading dark:text-gray-100 flex gap-2 rounded-lg bg-primary/5 p-2.5">
+            <Icon name="tabler:check" class="w-4 h-4 text-primary shrink-0 mt-0.5" /><span><span class="font-semibold">AI (UpBuff):</span> {r.ai}</span>
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Desktop: table -->
+    <div class="hidden md:block overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700">
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr class="bg-gray-50 dark:bg-slate-800">
+            <th class="p-4 md:px-6 font-semibold text-gray-500 w-[22%]"><span class="sr-only">Area</span></th>
+            <th class="p-4 md:px-6 font-semibold text-gray-600 dark:text-gray-300">Manual entry</th>
+            <th class="p-4 md:px-6 font-semibold text-gray-600 dark:text-gray-300">EDI</th>
+            <th class="p-4 md:px-6 font-semibold text-white bg-gray-950">
+              <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span>AI with UpBuff</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {comparison.map((r) => (
+            <tr class="border-t border-gray-200 dark:border-gray-700">
+              <th scope="row" class="p-4 md:px-6 font-semibold text-heading dark:text-gray-100">{r.row}</th>
+              <td class="p-4 md:px-6 text-muted">{r.manual}</td>
+              <td class="p-4 md:px-6 text-muted">{r.edi}</td>
+              <td class="p-4 md:px-6 text-heading dark:text-gray-100 bg-primary/5">
+                <span class="inline-flex gap-2"><Icon name="tabler:check" class="w-4 h-4 text-primary shrink-0 mt-0.5" />{r.ai}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </WidgetWrapper>
+
+  <!-- ══════════ 8. SAP INTEGRATION ══════════ -->
+  <WidgetWrapper id="sap-integration" containerClass="max-w-5xl">
+    <div class="rounded-3xl bg-gray-950 text-white p-8 md:p-12">
+      <div class="grid lg:grid-cols-[1fr_1.3fr] gap-10 items-start">
+        <div>
+          <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/20 bg-white/5 mb-5 text-sm font-medium text-white/80">
+            <span class="w-2 h-2 rounded-full bg-primary"></span>SAP Integration
+          </p>
+          <h2 class="text-3xl md:text-4xl font-bold leading-tight font-heading mb-4">Built for SAP, without touching the core</h2>
+          <p class="text-gray-400 mb-6">
+            UpBuff’s order processing automation posts sales orders through SAP’s official interfaces. As a result, SAP stays the system of record, and upgrades stay safe.
+          </p>
+          <a href="/products/intelligent-po-to-so-invoice-automation" class="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:opacity-75">
+            See SAP sales order automation with UpBuff
+            <Icon name="tabler:arrow-right" class="w-4 h-4" />
+          </a>
+        </div>
+        <ul class="space-y-6">
+          <li class="flex gap-4">
+            <span class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0"><Icon name="tabler:building-store" class="w-5 h-5 text-primary" /></span>
+            <div><h3 class="font-bold">SAP Business One</h3>
+            <p class="text-sm text-gray-400 mt-1">Sales orders post through the <a href="https://help.sap.com/docs/SAP_BUSINESS_ONE/f110a154dd0f4c20bf7f3ebca9eeb794/44fda5d585e94b0bbd9d711584db0b96.html" target="_blank" rel="noopener" class="underline">SAP Business One Service Layer</a>. It runs on SQL Server or HANA.</p></div>
+          </li>
+          <li class="flex gap-4">
+            <span class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0"><Icon name="tabler:building-factory-2" class="w-5 h-5 text-primary" /></span>
+            <div><h3 class="font-bold">SAP S/4HANA</h3>
+            <p class="text-sm text-gray-400 mt-1">Connected through OData and RFC/BAPI, Clean Core compliant. <a href="/blog/po-to-so-automation-sap-s4hana" class="underline">Read the S/4HANA guide</a>.</p></div>
+          </li>
+          <li class="flex gap-4">
+            <span class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0"><Icon name="tabler:user-check" class="w-5 h-5 text-primary" /></span>
+            <div><h3 class="font-bold">Human in the loop</h3>
+            <p class="text-sm text-gray-400 mt-1">You decide which orders post automatically and which need an approval. However, exceptions always stop for a person.</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </WidgetWrapper>
+
+  <!-- ══════════ 8b. CUSTOMER LOGOS & TESTIMONIALS (same as the PO-to-SO product page) ══════════ -->
+  <TestimonialsGrid
+    title="What SAP teams say"
+    subtitle="Trusted by enterprises running SAP S/4HANA and SAP Business One to modernise their ERP operations"
+    row1={[
+      {
+        company: 'Gourock Zambia Ltd',
+        logo: '/uploads/GZL_Logo1.png',
+        avatar: '/uploads/gaurock-client.png',
+        quote: 'Switching from Oracle e-Business Suite to SAP B1 with UpBuff was a great decision, as they delivered mobile and web solutions connecting our van sales, warehouses, and suppliers in real time. Their expertise in ZRA e-invoicing and SAP integration significantly improved our operational efficiency.',
+        name: 'Kamlesh Mistry',
+        role: 'CTO, Gourock Zambia Ltd',
+      },
+      {
+        company: 'Ideaforge',
+        logo: '/uploads/ideaForge-logo.svg',
+        avatar: '/uploads/Vivek-Patel-CTO-ideaForge.png',
+        quote: 'We partnered with a team that built a fully integrated SAP Business One ecosystem, expanding from service management into product configuration, portals, mobile apps, and workflows. Their integration expertise and professionalism significantly improved our operational visibility and coordination. It has enabled us to scale our operations with greater efficiency and confidence.',
+        name: 'Vivek Patel',
+        role: 'Head IT, ideaForge Technology Ltd',
+      },
+    ]}
+    statCard={{
+      stat: '70%',
+      label: 'less manual ERP data entry with UpBuff AI Automation',
+      gradient: 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 50%, #22c55e 100%)',
+    }}
+    row2={[
+      {
+        company: 'Spartan Engineering Pvt Ltd',
+        logo: '/uploads/Spartan-New-Logo-1.png',
+        avatar: '/uploads/Ganesh-Sahani-CTO.png',
+        quote: 'We discovered UpBuff Technologies by chance when our CFO noticed a mobile service app during a routine ERP visit, which led us to start with service tracking and engineer monitoring. What followed was a complete solution—including IoT integration, preventive alerts, remote shutdowns, and a customer app—that transformed our operations.',
+        name: 'Ganesh Sahani',
+        role: 'CTO, Spartan Engineering Pvt Ltd',
+      },
+      {
+       company: 'K. Patel Phyto Extractions',
+        logo: '/uploads/Kp-logo-1.png',
+        avatar: '/uploads/Viraj-Patel-joint-MD.png',
+        quote: 'After struggling with CRMs that lacked visibility and required heavy manual effort, the new system brought a simple, structured approach aligned with our workflow. It has improved tracking, coordination, and consistency, making our sales operations far more efficient.',
+        name: 'Viraj Patel ',
+        role: 'Joint Managing Director, K. Patel Phyto Extractions',
+      },
+    ]}
+  />
+
+  <!-- ══════════ 9. FAQ ══════════ -->
+  <FaqAccordion
+    tagline="FAQ"
+    title="Order processing automation: common questions"
+    subtitle="What SAP teams ask before they automate order processing."
+    items={faqs}
+  />
+
+  <!-- ══════════ 10. GUIDES ══════════ -->
+  {
+    clusterWithImages.length > 0 && (
+      <section class="not-prose">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+          <div class="flex items-baseline justify-between gap-4 mb-8 md:mb-10">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-gray-100 tracking-tight">
+              Guides to order processing automation in SAP
+            </h2>
+            <a href="/blog" class="text-sm text-gray-500 hover:text-primary transition-colors shrink-0">
+              View all posts »
+            </a>
+          </div>
+          <div class="grid gap-8 md:gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {clusterWithImages.map(({ post, image }) => (
+              <PostCard post={post} image={image} showCategory={false} showMeta={false} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- ══════════ 11. CTA ══════════ -->
+  <CtaBanner
+    title="See your own customer POs become SAP sales orders"
+    subtitle="Bring a few real purchase orders to the demo. Then we’ll show order processing automation at work: how UpBuff reads, validates and posts them in SAP Business One or S/4HANA."
+    action={{ text: 'Book a Demo', href: '/request-demo', variant: 'primary' }}
+    note="No SAP core modifications required"
+  />
+</Layout>
+
+<style>
+  .so-pill {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .375rem 1rem; margin-bottom: 1.25rem; border-radius: 9999px;
+    border: 1px solid rgb(229 231 235); background: #fff;
+    box-shadow: 0 1px 2px rgba(0,0,0,.05);
+    font-size: .875rem; font-weight: 500; color: rgb(55 65 81);
+  }
+  :global(.dark) .so-pill { background: rgb(30 41 59); border-color: rgb(55 65 81); color: rgb(209 213 219); }
+
+  .so-stat { border: 1px solid rgb(229 231 235); border-radius: 16px; padding: 18px 20px; background: #fff; display: flex; flex-direction: column; gap: 4px; }
+  .so-stat b { font-size: 1.6rem; line-height: 1.1; color: rgb(39 174 97); font-weight: 800; }
+  .so-stat span { font-size: .85rem; color: rgb(100 116 139); line-height: 1.4; }
+  :global(.dark) .so-stat { background: rgb(15 23 42); border-color: rgb(51 65 85); }
+
+</style>

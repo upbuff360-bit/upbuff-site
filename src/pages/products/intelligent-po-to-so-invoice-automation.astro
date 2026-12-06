@@ -32,18 +32,25 @@ const clusterWithImages = await Promise.all(
 );
 
 const metadata = {
-  title: 'SAP Sales Order Automation: AI PO-to-SO & Invoices | UpBuff',
+  title: 'SAP Sales Order Automation: AI PO-to-SO & Invoices',
   description:
-    'Automate purchase order to sales order conversion in SAP S/4HANA & Business One. UpBuff AI reads email POs, validates master data & posts Sales Orders with human review. Book a demo.',
+    'SAP sales order automation for S/4HANA and Business One. UpBuff AI reads email POs, validates master data and posts sales orders with human review.',
   canonical: 'https://www.upbuff.com/products/intelligent-po-to-so-invoice-automation',
   robots: { index: true, follow: true },
   openGraph: {
     type: 'website',
     url: 'https://www.upbuff.com/products/intelligent-po-to-so-invoice-automation',
-    title: 'AI PO-to-SO & Invoice Automation for SAP S/4HANA & Business One',
+    title: 'SAP Sales Order Automation: AI PO-to-SO & Invoice Automation',
     description:
-      'Turn customer POs into SAP Sales Orders automatically. AI PO-to-SO conversion, vendor invoice processing, real-time validation, and Chat with ERP — with human-in-the-loop control.',
-    image: 'https://www.upbuff.com/images/intelligent-po-to-so-invoice-automation-og.jpg',
+      'SAP sales order automation with AI: turn customer POs into SAP Sales Orders automatically, process vendor invoices, and validate data in real time — with human-in-the-loop control.',
+    images: [
+      {
+        url: '/images/intelligent-po-to-so-invoice-automation-hero-og.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'SAP sales order automation: AI PO-to-SO and invoice automation for SAP S/4HANA and SAP Business One',
+      },
+    ],
   },
   twitter: {
     cardType: 'summary_large_image',
@@ -52,6 +59,58 @@ const metadata = {
       'AI agents that read POs, post SAP sales orders, process vendor invoices, and answer ERP questions — natively integrated with SAP S/4HANA and SAP Business One.',
   },
 };
+
+// One source for the visible FAQ and the FAQPage schema, so the two always match.
+const faqs = [
+      {
+        question: 'What is Intelligent PO-to-SO and Invoice Automation?',
+        answer: 'It is an AI-driven platform for SAP sales order automation and invoice automation. It acts as an intelligent digital workforce for SAP — reading customer Purchase Orders, creating Sales Orders, processing vendor invoices, validating master data, and generating ERP insights, all integrated with SAP S/4HANA and SAP Business One.',
+      },
+      {
+        question: 'How does SAP sales order automation work?',
+        answer: 'AI agents read customer Purchase Orders from email or portals using document understanding, validate the data against SAP master data and pricing in real time, and automatically create Sales Orders in SAP — while routing any exceptions for human review.',
+      },
+      {
+        question: 'Does it work with SAP S/4HANA and SAP Business One?',
+        answer: 'Yes. SAP sales order automation with UpBuff integrates with both SAP S/4HANA and SAP Business One using secure ERP APIs, keeping SAP as the authoritative system of record at all times.',
+      },
+      {
+        question: 'Is human control maintained?',
+        answer: 'Yes. A human-in-the-loop confidence model lets teams start with manual approvals and gradually move to fully automated posting as confidence in the AI workflows grows. Exceptions are always routed for manual review.',
+      },
+      {
+        question: 'What is "Chat with ERP"?',
+        answer: 'Chat with ERP lets business users interact with SAP using natural language. You can generate analytical reports, inventory insights, sales analysis, and operational KPIs instantly — without building queries or reports manually.',
+      },
+      {
+        question: 'Can AI read PDF or email purchase orders and post them to SAP automatically?',
+        answer: 'Yes. UpBuff AI agents capture customer Purchase Orders from email attachments, PDFs, and portals using document understanding — no fixed templates — then validate and post them as Sales Orders in SAP S/4HANA or SAP Business One automatically.',
+      },
+      {
+        question: 'What is touchless order processing?',
+        answer: 'Touchless order processing means a customer Purchase Order flows from intake to a posted SAP Sales Order with no manual keying. AI extracts, validates, and posts the order, routing only exceptions to a human — cutting order entry time from hours to minutes.',
+      },
+      {
+        question: 'Is it secure and auditable?',
+        answer: 'Yes. Every AI action, validation, approval, and ERP posting is encrypted, traceable, and securely logged for operational compliance and full audit transparency.',
+      },
+      {
+        question: 'How does AI extract data from a purchase order email?',
+        answer: 'UpBuff monitors a designated corporate email inbox. When a customer sends a purchase order — in the email body or as an attached document — an AI extraction agent intercepts it and reads the critical transaction data: customer and vendor information, item codes, quantities, and pricing. It then pre-populates a Sales Order form automatically, turning unstructured customer details into structured ERP data.',
+      },
+      {
+        question: 'How do I verify the data the AI extracted from a PO?',
+        answer: 'Review happens in a split-screen workspace. The left panel shows the editable Sales Order form; the right panel shows the original purchase order in an interactive document viewer. Selecting or hovering over a form field instantly highlights the exact region on the source document where that value was extracted — so you can verify every field without searching or scrolling.',
+      },
+      {
+        question: 'What happens when extracted data does not match master data?',
+        answer: 'Extracted values are validated against your ERP master data, and conflicts such as mismatched customer names, conflicting item codes, or unit-price variances are flagged immediately. You resolve them on the fly with searchable auto-suggestions and item-lookup dropdowns, with the original AI extraction retained as ghost text for reference.',
+      },
+      {
+        question: 'How are approved sales orders posted and sent to the customer?',
+        answer: 'Once validated, a user approves the order or routes it to an approver through the business workflow. The approved order is posted with a single click to generate the Sales Order, the order number is stored in the application, the finalized order can be sent directly to the customer, and every transaction log is preserved for audit.',
+      },
+];
 ---
 
 <Layout breadcrumb={false} metadata={metadata}>
@@ -83,21 +142,11 @@ const metadata = {
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "What is Intelligent PO-to-SO and Invoice Automation?", "acceptedAnswer": { "@type": "Answer", "text": "It is an AI-driven automation platform that acts as a digital workforce for SAP — reading purchase orders, creating sales orders, processing vendor invoices, validating master data, and generating ERP insights, all integrated with SAP S/4HANA and SAP Business One." } },
-        { "@type": "Question", "name": "How does AI PO-to-SO automation work?", "acceptedAnswer": { "@type": "Answer", "text": "AI agents read customer Purchase Orders from email or portals using document understanding, validate the data against SAP master data and pricing, and automatically create Sales Orders in SAP while routing exceptions for human review." } },
-        { "@type": "Question", "name": "Does it work with SAP S/4HANA and SAP Business One?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The AI automation platform integrates with both SAP S/4HANA and SAP Business One using secure ERP APIs, keeping SAP as the authoritative system of record." } },
-        { "@type": "Question", "name": "Is human control maintained?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. A human-in-the-loop confidence model lets teams start with manual approvals and gradually move to fully automated posting as confidence in the AI workflows grows. Exceptions are always routed for manual review." } },
-        { "@type": "Question", "name": "What is Chat with ERP?", "acceptedAnswer": { "@type": "Answer", "text": "Chat with ERP lets business users interact with SAP using natural language to generate analytical reports, inventory insights, sales analysis, and operational KPIs instantly." } },
-        { "@type": "Question", "name": "Can AI read PDF or email purchase orders and post them to SAP automatically?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. UpBuff AI agents capture customer Purchase Orders from email attachments, PDFs, and portals using document understanding — no fixed templates — then validate and post them as Sales Orders in SAP S/4HANA or SAP Business One automatically." } },
-        { "@type": "Question", "name": "What is touchless order processing?", "acceptedAnswer": { "@type": "Answer", "text": "Touchless order processing means a customer Purchase Order flows from intake to a posted SAP Sales Order with no manual keying. AI extracts, validates, and posts the order, routing only exceptions to a human — cutting order entry time from hours to minutes." } },
-        { "@type": "Question", "name": "Is it secure and auditable?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every AI action, validation, approval, and ERP posting is encrypted, traceable, and securely logged for operational compliance and full audit transparency." } },
-        { "@type": "Question", "name": "How does AI extract data from a purchase order email?", "acceptedAnswer": { "@type": "Answer", "text": "UpBuff monitors a designated corporate email inbox. When a customer sends a purchase order — in the email body or as an attached document — an AI extraction agent intercepts it and reads the critical transaction data, including customer and vendor information, item codes, quantities, and pricing. It then pre-populates a Sales Order form automatically, converting unstructured customer details into structured ERP data." } },
-        { "@type": "Question", "name": "Can it read purchase orders from both the email body and attachments?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The AI extraction agent reads purchase orders sent either as plain text in the email body or as attached documents such as PDFs and scanned files, using intelligent document processing with no fixed templates required." } },
-        { "@type": "Question", "name": "How do I verify the data the AI extracted from a PO?", "acceptedAnswer": { "@type": "Answer", "text": "Review happens in a split-screen workspace. The left panel shows the editable Sales Order form; the right panel shows the original purchase order in an interactive document viewer. Selecting or hovering over a form field instantly highlights the exact region on the source document where that value was extracted, so users can verify every field without searching or scrolling." } },
-        { "@type": "Question", "name": "How does the system validate a PO against master data?", "acceptedAnswer": { "@type": "Answer", "text": "Extracted values are automatically validated against your ERP master data. Conflicts such as mismatched customer names, conflicting item codes, or unit-price variances are flagged immediately. Users resolve them on the fly with searchable auto-suggestions and item-lookup dropdowns, with the original AI extraction retained as ghost text for reference." } },
-        { "@type": "Question", "name": "How are approved sales orders posted and sent to the customer?", "acceptedAnswer": { "@type": "Answer", "text": "Once validated, a user can approve the order or route it to an approver through the business workflow. The approved order is posted with a single click to generate the Sales Order, the generated order number is stored in the application, the finalized order can be sent directly to the customer, and every transaction log is preserved for audit." } }
-      ]
+      "mainEntity": faqs.map((f) => ({
+        "@type": "Question",
+        "name": f.question,
+        "acceptedAnswer": { "@type": "Answer", "text": f.answer.replace(/<[^>]+>/g, '') },
+      })),
     })} />
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
@@ -120,8 +169,8 @@ const metadata = {
   <!-- ── 1. HERO ───────────────────────────────────────────────── -->
   <HeroOrbital
     tagline="Intelligent PO-to-SO and Invoice Automation"
-    title="Automate SAP Sales Orders & Invoices with AI"
-    subtitle="UpBuff AI Automation delivers intelligent PO-to-SO and invoice automation for SAP S/4HANA and SAP Business One. AI agents eliminate manual data entry, accelerate order processing, reduce errors, and improve decision-making using Generative AI — while keeping complete human control and audit transparency."
+    title="SAP Sales Order Automation &amp; Invoices with AI"
+    subtitle="UpBuff brings SAP sales order automation and invoice automation to SAP S/4HANA and SAP Business One. As a result, AI agents eliminate manual data entry, speed up order processing, reduce errors and improve decisions. Meanwhile, your team keeps complete human control and audit transparency."
     actions={[
       { text: 'Request Demo',       href: '/contact', variant: 'primary' },
       { text: 'Talk to Our Experts', href: '/contact', variant: 'secondary' },
@@ -162,7 +211,7 @@ const metadata = {
     items={[
       {
         title: 'Slow, manual data entry',
-        description: 'Customer POs and vendor invoices are keyed into SAP by hand — consuming hours of effort and delaying order processing and fulfilment.',
+        description: 'Teams key customer POs and vendor invoices into SAP by hand. As a result, data entry takes hours and delays order processing and fulfilment.',
       },
       {
         title: 'Error-prone transactions',
@@ -170,7 +219,7 @@ const metadata = {
       },
       {
         title: 'No real-time validation',
-        description: 'Without automated checks against master data, pricing rules, and inventory, errors are caught late — after they have already impacted operations.',
+        description: 'Without automated checks against master data, pricing rules and inventory, teams catch errors late. By then, the errors have already hit operations.',
       },
       {
         title: 'Hard to scale operations',
@@ -183,12 +232,12 @@ const metadata = {
   <FeaturesGrid
     tagline="AI Automation Solutions"
     title="A digital workforce for your SAP environment"
-    subtitle="UpBuff introduces a next-generation AI Automation Platform that works seamlessly with SAP S/4HANA and SAP Business One to automate repetitive processes — without losing human control."
+    subtitle="UpBuff introduces a next-generation AI Automation Platform for SAP S/4HANA and SAP Business One. It automates repetitive processes, from SAP sales order automation to invoice posting, without losing human control."
     items={[
       {
         icon: 'tabler:file-import',
         title: 'AI PO-to-SO Automation',
-        description: 'Automatically convert customer Purchase Orders into Sales Orders using AI-powered document understanding and ERP integration — from email or portal to SAP, hands-free.',
+        description: 'SAP sales order automation that converts customer Purchase Orders into Sales Orders with AI-powered document understanding. Orders then flow from email or portal to SAP, hands-free.',
       },
       {
         icon: 'tabler:receipt',
@@ -213,7 +262,7 @@ const metadata = {
       {
         icon: 'tabler:shield-lock',
         title: 'Audit-Ready Automation',
-        description: 'Every AI action, validation, approval, and ERP posting is securely logged for compliance and traceability — full transparency across every workflow.',
+        description: 'UpBuff securely logs every AI action, validation, approval and ERP posting for compliance. As a result, you get full transparency across every workflow.',
       },
     ]}
   />
@@ -222,21 +271,21 @@ const metadata = {
   <FeaturesHighlights
     tagline="Platform"
     title="An intelligent automation layer<br />for SAP enterprises"
-    subtitle="UpBuff AI agents work alongside your team — automating the repetitive, surfacing the exceptions, and keeping humans in control of every critical decision."
+    subtitle="UpBuff AI agents work alongside your team. They automate the repetitive work and surface the exceptions, while humans stay in control of every critical decision."
     items={[
       {
         title: 'Generative AI for SAP',
-        description: 'AI agents read documents, understand business context, and act on SAP S/4HANA and SAP Business One — converting unstructured POs and invoices into clean ERP transactions.',
+        description: 'AI agents read documents, understand business context and act on SAP S/4HANA and SAP Business One. In this way, they turn unstructured POs and invoices into clean ERP transactions.',
         image: '<div class="w-full h-full flex items-center justify-center bg-gray-50 p-6"><div class="bg-white rounded-2xl shadow-md w-64 p-4 flex flex-col items-center"><div class="grid grid-cols-2 w-full text-center"><div class="flex flex-col items-center gap-1"><div class="px-3 py-1.5 bg-blue-50 text-blue-700 text-xs font-semibold rounded-lg border border-blue-100">PO &amp; Invoice</div><span class="text-[10px] text-gray-400">Email · Portal</span></div><div class="flex flex-col items-center gap-1"><div class="px-3 py-1.5 bg-indigo-50 text-indigo-700 text-xs font-semibold rounded-lg border border-indigo-100">S/4HANA · B1</div><span class="text-[10px] text-gray-400">OData · Service Layer</span></div></div><div class="grid grid-cols-2 w-full relative h-5"><div class="flex justify-center"><div class="w-px h-5 bg-gray-200 overflow-hidden relative"><div class="absolute inset-0 bg-blue-400 animate-[flowY_1.8s_linear_infinite]"></div></div></div><div class="flex justify-center"><div class="w-px h-5 bg-gray-200 overflow-hidden relative"><div class="absolute inset-0 bg-blue-400 animate-[flowY_1.8s_linear_infinite]"></div></div></div></div><div class="flex items-center justify-center"><div class="px-4 py-2 bg-gray-900 text-white text-xs font-semibold rounded-lg shadow animate-pulse">UpBuff AI Automation Layer</div></div><div class="flex justify-center w-full h-5"><div class="w-px h-5 bg-gray-200 overflow-hidden relative"><div class="absolute inset-0 bg-green-400 animate-[flowY_1.8s_linear_infinite]"></div></div></div><div class="flex justify-center"><div class="px-3 py-1.5 bg-green-50 text-green-700 text-xs font-semibold rounded-lg border border-green-100">Sales Order · Invoice Posted</div></div><div class="text-[10px] text-gray-400 text-center">Validate · Approve · Post · Audit</div></div></div>'
       },
       {
         title: 'Human-in-the-Loop Confidence',
-        description: 'Start with manual approvals and gradually move to fully automated ERP posting once your team gains confidence in the AI workflows. Exceptions always route to a human.',
+        description: 'Start with manual approvals. Then move to fully automated ERP posting once your team trusts the AI workflows. Exceptions always route to a human.',
         image: '<div class="w-full h-full flex items-center justify-center bg-gray-50 p-6"><div class="bg-white rounded-2xl shadow-md w-48 p-4 flex flex-col gap-3 animate-[fadeIn_0.6s_ease-out]"><div class="h-3 bg-gray-200 rounded w-3/4 overflow-hidden relative"><div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent animate-[shimmer_1.5s_infinite]"></div></div><div class="h-3 bg-gray-100 rounded w-full overflow-hidden relative"><div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent animate-[shimmer_1.5s_infinite]"></div></div><div class="mt-1 bg-gray-100 rounded-lg px-3 py-2 flex items-center justify-between text-xs text-gray-600"><span>Exception found</span><span class="px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-700 text-[10px] font-medium animate-pulse">Review</span></div><div class="h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white text-xs font-medium mt-1">Approve &amp; Post to SAP</div></div></div>',
       },
       {
         title: 'Real-Time ERP Intelligence',
-        description: 'Ask questions in plain language and get instant analytical reports, inventory insights, and operational KPIs — turning SAP into a system you can simply talk to.',
+        description: 'Ask questions in plain language and get instant reports, inventory insights and KPIs. In short, SAP becomes a system you can simply talk to.',
         image: '<div class="w-full h-full flex items-center justify-center bg-gray-50 p-6"><div class="bg-white rounded-2xl shadow-md w-64 p-4 flex flex-col"><div class="flex items-center justify-between mb-3"><div class="text-[11px] font-semibold text-gray-700 flex items-center gap-1.5"><span class="w-5 h-5 rounded-md bg-blue-600 flex items-center justify-center text-white text-[9px] font-bold">AI</span>Chat with ERP</div><span class="flex items-center gap-1 text-[9px] font-medium text-green-600"><span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-[livePulse_2s_ease-in-out_infinite]"></span>Live</span></div><div class="relative h-[150px]"><div class="absolute inset-x-0 top-0 flex justify-end"><div class="max-w-[88%] bg-blue-600 text-white text-[11px] leading-snug rounded-2xl rounded-br-sm px-3 py-2 opacity-0 animate-[chatUserIn_9s_ease-in-out_infinite]"><span class="inline-block overflow-hidden whitespace-nowrap align-bottom animate-[typeText_9s_steps(34)_infinite]">Top 5 customers by sales this month</span></div></div><div class="absolute inset-x-0 top-0 flex justify-start"><div class="bg-gray-100 rounded-2xl rounded-bl-sm px-3 py-2.5 flex items-center gap-1.5 opacity-0 animate-[chatTyping_9s_ease-in-out_infinite]"><span class="w-1.5 h-1.5 rounded-full bg-gray-400 animate-[typingDot_1.2s_ease-in-out_infinite]"></span><span class="w-1.5 h-1.5 rounded-full bg-gray-400 animate-[typingDot_1.2s_ease-in-out_0.15s_infinite]"></span><span class="w-1.5 h-1.5 rounded-full bg-gray-400 animate-[typingDot_1.2s_ease-in-out_0.3s_infinite]"></span></div></div><div class="absolute inset-x-0 top-0 flex justify-start"><div class="w-full bg-gray-50 border border-gray-100 rounded-2xl rounded-bl-sm px-3 py-2.5 flex flex-col gap-2 opacity-0 animate-[chatBotIn_9s_ease-in-out_infinite]"><div class="text-[10px] font-medium text-gray-500">Top customers · this month</div><div class="flex flex-col gap-0.5 opacity-0 animate-[rowIn_9s_ease-out_infinite]"><div class="flex items-center justify-between text-[10px]"><span class="text-gray-700">Acme Corp</span><span class="font-semibold text-gray-900">₹4.2M</span></div><div class="h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-blue-500 rounded-full w-0 animate-[barGrow100_9s_ease-out_infinite]"></div></div></div><div class="flex flex-col gap-0.5 opacity-0 animate-[rowIn2_9s_ease-out_infinite]"><div class="flex items-center justify-between text-[10px]"><span class="text-gray-700">Nimbus Pvt Ltd</span><span class="font-semibold text-gray-900">₹3.6M</span></div><div class="h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-cyan-500 rounded-full w-0 animate-[barGrow85_9s_ease-out_infinite]"></div></div></div><div class="flex flex-col gap-0.5 opacity-0 animate-[rowIn3_9s_ease-out_infinite]"><div class="flex items-center justify-between text-[10px]"><span class="text-gray-700">Vertex Industries</span><span class="font-semibold text-gray-900">₹2.9M</span></div><div class="h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-indigo-500 rounded-full w-0 animate-[barGrow70_9s_ease-out_infinite]"></div></div></div></div></div></div></div></div>',
       },
     ]}
@@ -245,34 +294,34 @@ const metadata = {
   <!-- ── 6. HOW IT WORKS (Bento) ───────────────────────────────── -->
   <FeaturesBento
     tagline="How It Works"
-    title="How SAP Business One sales order automation works"
-    subtitle="From email capture to audited ERP posting, see how AI-driven SAP Business One sales order automation works — with the same flow extending to SAP S/4HANA. AI handles the repetitive steps while your team controls every exception and approval."
+    title="How SAP sales order automation works"
+    subtitle="See how AI-driven sales order automation works in SAP Business One, from email capture to audited ERP posting. The same flow also extends to SAP S/4HANA. AI handles the repetitive steps while your team controls every exception and approval."
     items={[
       {
         wide: true,
         title: '1. Capture from email & understand',
-        description: 'UpBuff monitors a designated corporate email inbox and customer portals, intercepting every incoming purchase order — whether it arrives in the email body or as an attached PDF. Using intelligent document processing with no fixed templates, the AI extraction agent reads customer and vendor details, item codes, quantities, and pricing to automate purchase order to sales order conversion the moment a PO lands.',
+        description: 'First, UpBuff monitors a designated email inbox and customer portals. It intercepts every incoming purchase order, whether it arrives in the email body or as an attached PDF. Next, intelligent document processing reads customer and vendor details, item codes, quantities and pricing, with no fixed templates. In this way, purchase order to sales order conversion starts the moment a PO lands.',
         image: '<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-6"><div class="flex items-center gap-4"><div class="flex flex-col gap-2"><div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center shadow-lg border border-gray-100"><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><span class="text-[10px] text-gray-500 text-center">Email</span></div><div class="flex flex-col gap-2"><div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center shadow-lg border border-gray-100"><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div><span class="text-[10px] text-gray-500 text-center">PO / Invoice</span></div><div class="w-10 h-1 bg-gray-200 rounded overflow-hidden relative self-center mb-4"><div class="absolute inset-0 bg-blue-400 animate-[flowX_1.6s_linear_infinite]"></div></div><div class="flex flex-col gap-2"><div class="w-16 h-16 rounded-2xl bg-gray-900 flex items-center justify-center shadow-lg animate-pulse"><span class="text-xs font-bold text-white">AI</span></div><span class="text-[10px] text-gray-500 text-center">Understands</span></div></div></div>',
       },
       {
         wide: true,
         title: '2. Verify side-by-side & validate',
-        description: 'Extracted data pre-populates an editable Sales Order form shown side by side with the original PO in a split-screen workspace. Hovering any field highlights the exact spot it was extracted from on the source document, while real-time master data validation flags mismatched customer names, item codes, and unit-price variances — resolved instantly with searchable auto-suggestions and item lookups, with the original AI extraction kept as ghost text for reference.',
+        description: 'Extracted data pre-populates an editable Sales Order form shown side by side with the original PO in a split-screen workspace. When you hover over any field, the exact spot on the source document lights up. Meanwhile, real-time master data validation flags mismatched customer names, item codes and unit-price variances. You then fix them with searchable suggestions and item lookups, while the original AI extraction stays visible as ghost text.',
         image: '<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-cyan-50 to-blue-100 p-6"><div class="bg-white rounded-2xl shadow-lg border border-gray-100 w-60 p-4 flex flex-col gap-2.5"><div class="flex items-center justify-between text-xs"><span class="text-gray-600">Master data</span><span class="w-4 h-4 rounded-full bg-green-100 flex items-center justify-center animate-[fadeIn_0.5s_ease-out]"><svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="flex items-center justify-between text-xs"><span class="text-gray-600">Pricing &amp; tax</span><span class="w-4 h-4 rounded-full bg-green-100 flex items-center justify-center animate-[fadeIn_0.7s_ease-out]"><svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="flex items-center justify-between text-xs"><span class="text-gray-600">Inventory</span><span class="w-4 h-4 rounded-full bg-green-100 flex items-center justify-center animate-[fadeIn_0.9s_ease-out]"><svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span></div><div class="flex items-center justify-between text-xs"><span class="text-gray-600">Duplicate check</span><span class="px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-700 text-[10px] font-medium animate-pulse">Review</span></div></div></div>',
       },
       {
         title: '3. Approve & Automate',
-        description: 'Validated transactions are automatically posted into SAP S/4HANA or SAP Business One, while exceptions are routed for manual approval — letting you scale automation at your own pace.',
+        description: 'Next, UpBuff posts validated transactions into SAP S/4HANA or SAP Business One through official interfaces such as the <a href="https://help.sap.com/docs/SAP_BUSINESS_ONE/f110a154dd0f4c20bf7f3ebca9eeb794/44fda5d585e94b0bbd9d711584db0b96.html" target="_blank" rel="noopener" class="underline">SAP Business One Service Layer</a>. Meanwhile, exceptions go to a person for approval, so you scale automation at your own pace.',
         image: '<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-6"><div class="flex flex-col items-center gap-2"><div class="px-3 py-1.5 bg-white rounded-lg shadow border border-gray-100 text-xs font-semibold text-blue-700">Validated</div><div class="w-px h-5 bg-gray-200 overflow-hidden relative"><div class="absolute inset-0 bg-green-400 animate-[flowY_1.6s_linear_infinite]"></div></div><div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shadow-lg border border-gray-100 p-2"><img src="/uploads/logo/sap-integration-with-upbuff-crm.png" alt="SAP" class="w-full h-full object-contain" /></div><span class="text-[10px] text-gray-500">Posted to SAP</span></div></div>',
       },
       {
         title: '4. Audit & Visibility',
-        description: 'Every AI action, validation, approval, and ERP posting is securely logged for compliance and traceability — giving you complete audit transparency across every automated workflow.',
+        description: 'Finally, UpBuff securely logs every AI action, validation, approval and ERP posting. As a result, you get complete audit transparency across every automated workflow.',
         image: '<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-blue-100 p-6"><div class="bg-white rounded-2xl shadow-lg border border-gray-100 w-52 p-4 flex flex-col gap-2"><div class="flex items-center gap-2 text-[11px] text-gray-600 animate-[fadeIn_0.5s_ease-out]"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>PO read · 10:02</div><div class="flex items-center gap-2 text-[11px] text-gray-600 animate-[fadeIn_0.7s_ease-out]"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>Validated · 10:02</div><div class="flex items-center gap-2 text-[11px] text-gray-600 animate-[fadeIn_0.9s_ease-out]"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>Approved · 10:03</div><div class="flex items-center gap-2 text-[11px] text-gray-600 animate-[fadeIn_1.1s_ease-out]"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>SO posted · 10:03</div><div class="mt-1 flex items-center gap-1.5 text-[10px] text-gray-400"><svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Encrypted &amp; traceable</div></div></div>',
       },
       {
         title: 'AI + SAP = Intelligent Operations',
-        description: 'Whether you run SAP S/4HANA or SAP Business One, UpBuff AI Automation helps your organization move faster, operate smarter, and scale efficiently — without increasing manpower.',
+        description: 'Whether you run SAP S/4HANA or SAP Business One, SAP sales order automation with UpBuff helps your organization move faster, operate smarter, and scale efficiently — without increasing manpower.',
         image: '<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-50 to-purple-100 p-6"><div class="flex items-center gap-3"><div class="w-16 h-16 rounded-2xl bg-gray-900 flex items-center justify-center shadow-lg animate-pulse"><span class="text-sm font-bold text-white">AI</span></div><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shadow-lg border border-gray-100 p-2"><img src="/uploads/logo/sap-integration-with-upbuff-crm.png" alt="SAP" class="w-full h-full object-contain" /></div></div></div>',
       },
     ]}
@@ -282,7 +331,7 @@ const metadata = {
   <SecuritySplit
     tagline="Why Businesses Choose UpBuff"
     title="AI-first SAP automation, built by ERP experts"
-    subtitle="We combine Generative AI, workflow automation, and ERP intelligence to create scalable enterprise applications — built by a team that knows SAP deeply."
+    subtitle="In short, we combine Generative AI, workflow automation and ERP intelligence into scalable enterprise applications, built by a team that knows SAP deeply."
     features={[
       {
         title: 'SAP Integration Expertise',
@@ -296,7 +345,7 @@ const metadata = {
       },
       {
         title: 'Enterprise-Grade Security & Audit',
-        description: 'Every transaction is encrypted, traceable, and securely logged for operational compliance — with a human-in-the-loop model that keeps your team in control.',
+        description: 'UpBuff encrypts and logs every transaction for operational compliance. In addition, a human-in-the-loop model keeps your team in control.',
         illustration: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" class="w-20 h-16" fill="none"><rect x="14" y="14" width="52" height="52" rx="8" stroke="url(#bx1)" stroke-width="2.5"/><path d="M26 40h28M26 52h18M26 28h28" stroke="url(#bx1)" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="bx1" x1="14" y1="14" x2="66" y2="66" gradientUnits="userSpaceOnUse"><stop stop-color="#f97316"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs></svg>',
       },
     ]}
@@ -306,7 +355,7 @@ const metadata = {
   <FeaturesGrid
     tagline="Industries We Support"
     title="Built for SAP-driven industries"
-    subtitle="UpBuff AI Automation adapts to the document flows, compliance needs, and transaction volumes of the industries that rely on SAP every day."
+    subtitle="UpBuff AI Automation adapts SAP sales order automation to the document flows, compliance needs, and transaction volumes of the industries that rely on SAP every day."
     items={[
       {
         icon: 'tabler:building-factory-2',
@@ -316,7 +365,7 @@ const metadata = {
       {
         icon: 'tabler:basket',
         title: 'FMCG & Distribution',
-        description: 'Handle fast-moving order volumes and distributor transactions with intelligent, error-free SAP posting.',
+        description: 'Handle fast-moving order volumes and distributor transactions with SAP sales order automation and error-free posting.',
       },
       {
         icon: 'tabler:shopping-cart',
@@ -326,7 +375,7 @@ const metadata = {
       {
         icon: 'tabler:pill',
         title: 'Pharmaceuticals',
-        description: 'Maintain accuracy and audit transparency for regulated transactions, batch data, and compliance records.',
+        description: 'Maintain accuracy and audit transparency, even for regulated transactions, batch data and compliance records.',
       },
       {
         icon: 'tabler:truck',
@@ -336,7 +385,7 @@ const metadata = {
       {
         icon: 'tabler:building-warehouse',
         title: 'Industrial Supply Chains',
-        description: 'Streamline procurement and supply-chain documents across complex, multi-tier industrial operations.',
+        description: 'Streamline procurement and supply-chain documents, even across complex, multi-tier industrial operations.',
       },
     ]}
   />
@@ -344,18 +393,18 @@ const metadata = {
   <!-- ── 7c. BENEFITS OF AI ERP AUTOMATION ────────────────────── -->
   <FeaturesGrid
     tagline="Benefits"
-    title="Benefits of AI ERP Automation"
+    title="Benefits of SAP Sales Order Automation"
     subtitle="Replace repetitive ERP work with intelligent automation — and unlock measurable gains across speed, accuracy, and scale."
     items={[
       {
         icon: 'tabler:keyboard-off',
         title: 'Reduce Manual ERP Data Entry',
-        description: 'Replace manual keying with automated sales order entry — AI agents capture POs and invoices so your team is freed for higher-value work.',
+        description: 'Replace manual keying with SAP sales order automation — AI agents capture POs and invoices so your team can focus on higher-value work.',
       },
       {
         icon: 'tabler:rocket',
         title: 'Improve Order Processing Speed',
-        description: 'Turn customer Purchase Orders into SAP Sales Orders in minutes instead of hours.',
+        description: 'With SAP sales order automation, customer Purchase Orders become SAP Sales Orders in minutes instead of hours.',
       },
       {
         icon: 'tabler:circle-check',
@@ -370,12 +419,12 @@ const metadata = {
       {
         icon: 'tabler:eye-check',
         title: 'Improve Inventory Visibility',
-        description: 'Validate stock and GRN information as transactions are processed for accurate, live inventory.',
+        description: 'Validate stock and GRN information while UpBuff processes each transaction, for accurate, live inventory.',
       },
       {
         icon: 'tabler:receipt-2',
         title: 'Accelerate Invoice Processing',
-        description: 'Intelligent extraction and validation speed vendor invoice posting and accounts-payable cycles.',
+        description: 'Intelligent extraction and validation also speed up vendor invoice posting and accounts-payable cycles.',
       },
       {
         icon: 'tabler:chart-bar',
@@ -387,20 +436,25 @@ const metadata = {
         title: 'Scale Without Increasing Manpower',
         description: 'Grow transaction volumes without proportionally growing headcount — automation scales with you.',
       },
+      {
+        icon: 'tabler:mail-check',
+        title: 'Confirm Orders to Customers Faster',
+        description: 'Once your team approves an order, it posts to SAP in one click and the confirmed sales order goes straight back to the customer. As a result, buyers get their confirmation sooner.',
+      },
     ]}
   />
 
   <!-- ── 8. TOOLS MARQUEE ─────────────────────────────────────── -->
   <ToolsMarquee
     title="Works across your SAP ecosystem"
-    description="UpBuff AI Automation connects SAP with the documents, channels, and analytics tools your teams already rely on — from email intake to BI dashboards."
+    description="UpBuff AI Automation connects SAP with the documents, channels and analytics tools your teams already use. In practice, that covers everything from email intake to BI dashboards."
     speed={30}
     tools={[
       { name: 'SAP', logo: '<img src="/uploads/logo/sap-integration-with-upbuff-crm.png" alt="SAP integration with UpBuff AI Automation" class="w-10 h-10 object-contain" />' },
 
       { name: 'SAP S/4HANA', logo: '<img src="/uploads/logo/sap-integration-with-upbuff-crm.png" alt="SAP S/4HANA integration with UpBuff AI Automation" class="w-10 h-10 object-contain" />' },
 
-      { name: 'SAP Business One', logo: '<img src="/uploads/logo/sap-integration-with-upbuff-crm.png" alt="SAP Business One integration with UpBuff AI Automation" class="w-10 h-10 object-contain" />' },
+      { name: 'SAP Business One', logo: '<img src="/uploads/logo/sap-integration-with-upbuff-crm.png" alt="SAP Business One integration for SAP sales order automation" class="w-10 h-10 object-contain" />' },
 
       { name: 'Gmail', logo: '<img src="/uploads/logo/gmail-integration-with-upbuff-crm.png" alt="Gmail integration with UpBuff AI Automation" class="w-10 h-10 object-contain" />' },
 
@@ -464,57 +518,8 @@ const metadata = {
   <!-- ── 10. FAQs ──────────────────────────────────────────────── -->
   <FaqAccordion
     tagline="FAQs"
-    title="Intelligent PO-to-SO & Invoice Automation — questions answered"
-    items={[
-      {
-        question: 'What is Intelligent PO-to-SO and Invoice Automation?',
-        answer: 'It is an AI-driven automation platform that acts as an intelligent digital workforce for SAP — reading customer Purchase Orders, creating Sales Orders, processing vendor invoices, validating master data, and generating ERP insights, all integrated with SAP S/4HANA and SAP Business One.',
-      },
-      {
-        question: 'How does AI PO-to-SO automation work?',
-        answer: 'AI agents read customer Purchase Orders from email or portals using document understanding, validate the data against SAP master data and pricing in real time, and automatically create Sales Orders in SAP — while routing any exceptions for human review.',
-      },
-      {
-        question: 'Does it work with SAP S/4HANA and SAP Business One?',
-        answer: 'Yes. The platform integrates with both SAP S/4HANA and SAP Business One using secure ERP APIs, keeping SAP as the authoritative system of record at all times.',
-      },
-      {
-        question: 'Is human control maintained?',
-        answer: 'Yes. A human-in-the-loop confidence model lets teams start with manual approvals and gradually move to fully automated posting as confidence in the AI workflows grows. Exceptions are always routed for manual review.',
-      },
-      {
-        question: 'What is "Chat with ERP"?',
-        answer: 'Chat with ERP lets business users interact with SAP using natural language. You can generate analytical reports, inventory insights, sales analysis, and operational KPIs instantly — without building queries or reports manually.',
-      },
-      {
-        question: 'Can AI read PDF or email purchase orders and post them to SAP automatically?',
-        answer: 'Yes. UpBuff AI agents capture customer Purchase Orders from email attachments, PDFs, and portals using document understanding — no fixed templates — then validate and post them as Sales Orders in SAP S/4HANA or SAP Business One automatically.',
-      },
-      {
-        question: 'What is touchless order processing?',
-        answer: 'Touchless order processing means a customer Purchase Order flows from intake to a posted SAP Sales Order with no manual keying. AI extracts, validates, and posts the order, routing only exceptions to a human — cutting order entry time from hours to minutes.',
-      },
-      {
-        question: 'Is it secure and auditable?',
-        answer: 'Yes. Every AI action, validation, approval, and ERP posting is encrypted, traceable, and securely logged for operational compliance and full audit transparency.',
-      },
-      {
-        question: 'How does AI extract data from a purchase order email?',
-        answer: 'UpBuff monitors a designated corporate email inbox. When a customer sends a purchase order — in the email body or as an attached document — an AI extraction agent intercepts it and reads the critical transaction data: customer and vendor information, item codes, quantities, and pricing. It then pre-populates a Sales Order form automatically, turning unstructured customer details into structured ERP data.',
-      },
-      {
-        question: 'How do I verify the data the AI extracted from a PO?',
-        answer: 'Review happens in a split-screen workspace. The left panel shows the editable Sales Order form; the right panel shows the original purchase order in an interactive document viewer. Selecting or hovering over a form field instantly highlights the exact region on the source document where that value was extracted — so you can verify every field without searching or scrolling.',
-      },
-      {
-        question: 'What happens when extracted data does not match master data?',
-        answer: 'Extracted values are validated against your ERP master data, and conflicts such as mismatched customer names, conflicting item codes, or unit-price variances are flagged immediately. You resolve them on the fly with searchable auto-suggestions and item-lookup dropdowns, with the original AI extraction retained as ghost text for reference.',
-      },
-      {
-        question: 'How are approved sales orders posted and sent to the customer?',
-        answer: 'Once validated, a user approves the order or routes it to an approver through the business workflow. The approved order is posted with a single click to generate the Sales Order, the order number is stored in the application, the finalized order can be sent directly to the customer, and every transaction log is preserved for audit.',
-      },
-    ]}
+    title="SAP sales order automation — questions answered"
+    items={faqs}
   />
 
   <SecuritySplit
@@ -532,7 +537,7 @@ const metadata = {
         title: 'Integration Overview',
         description:
           'Explore UpBuff\'s API-first connectivity — SAP Service Layer, OData, and RFC/BAPI — delivering bi-directional, Clean Core-compliant ERP sync with zero data duplication and full audit traceability.',
-        href: '/integrations/integrations',
+        href: '/integrations/overview',
       },
     ]}
   />
@@ -564,7 +569,7 @@ const metadata = {
   <!-- ── 12. CTA BANNER ───────────────────────────────────────── -->
   <CtaBanner
     title="Ready to experience Intelligent PO-to-SO &amp; Invoice Automation?"
-    subtitle="Schedule a live demo to see how AI can automate your SAP operations, improve accuracy, and transform enterprise productivity — across manufacturing, FMCG, distribution, retail, pharma, and logistics."
+    subtitle="Schedule a live demo to see how SAP sales order automation with AI can improve accuracy and transform enterprise productivity — across manufacturing, FMCG, distribution, retail, pharma, and logistics."
     action={{
       text: 'Talk to Our Experts Today',
       href: '/request-demo',

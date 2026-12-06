@@ -107,7 +107,7 @@ The platform was engineered as a **[multi-tenant system](/products/enterprise-pa
 
 - **Mobile Application — Flutter:** A cross-platform mobile app (Android + iOS) built on Flutter, delivering a single, consistent experience across the diverse device fleets used by field sales representatives. Native geo-fencing, image capture, time-stamped logging, and offline-first sync are built into the mobile layer.
 - **Backend & Admin Platform — Meteor.js:** The SubD admin application and head-office monitoring layer are built on Meteor.js, leveraging its real-time data layer to push sales, attendance, stock, and competitor intelligence updates to managers as they happen — directly enabling the real-time visibility outcome that defines this project.
-- **[ERP Integration](/integrations/integrations) — Oracle:** Sales orders, dispatches, and SubD inventory remain aligned with FMCL's existing Oracle ERP without duplicate data entry.
+- **[ERP Integration](/integrations/overview) — Oracle:** Sales orders, dispatches, and SubD inventory remain aligned with FMCL's existing Oracle ERP without duplicate data entry.
 
 **Tech stack at a glance:** Flutter (mobile) • Meteor.js (backend & admin) • Oracle ERP integration • Multi-tenant architecture • Offline-first sync • Geo-fencing & image capture.
 

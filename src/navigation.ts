@@ -179,7 +179,7 @@ export const footerData = {
         { text: 'Overview',              href: getPermalink('/platform/overview') },
         { text: 'Why UpBuff',            href: getPermalink('/platform/why-upbuff') },
         { text: 'Security & Compliance', href: getPermalink('/platform/security-compliance') },
-        { text: 'Integrations',          href: getPermalink('/integrations/integrations') },
+        { text: 'Integrations',          href: getPermalink('/integrations/overview') },
         { text: 'SAP Business One',      href: getPermalink('/integrations/sap-business-one') },
         { text: 'By Industry',           href: getPermalink('/industry/industry-solutions') },
       ],
